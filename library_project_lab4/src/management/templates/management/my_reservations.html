@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My Reservations{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>📌 My Reservations</h2>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Book</th>
+        <th>Branch</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for reservation in reservations %}
+      <tr>
+        <td>{{ reservation.book.title }}</td>
+        <td>{{ reservation.branch.name }}</td>
+        <td>{{ reservation.status }}</td>
+        <td>{{ reservation.request_date }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">No reservations yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
